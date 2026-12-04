@@ -353,7 +353,7 @@ def render_gabarito_tex(title: str, questions: List[dict]) -> str:
     lines.extend([r"\bottomrule", r"\end{tabular}", r"\end{center}"])
 
     lines.append(r"\vspace{0.5cm}\subsection*{Resoluções Comentadas}")
-    lines.append(r"\begin{enumerate}[leftmargin=*]")
+    lines.append(r"\begin{enumerate}")
     for idx, q in enumerate(questions, 1):
         gab = sanitize_latex_text(q.get("gabarito", "A"))
         res = sanitize_latex_text(q.get("resolucao", ""))

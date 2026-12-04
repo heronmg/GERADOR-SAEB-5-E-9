@@ -1,0 +1,908 @@
+{
+  "Matemática": {
+    "5º Ano": {
+      "Números": [
+        [
+          "5N1.1",
+          "Escrever/associar números racionais (naturais até 6 ordens, fração ou decimal até milésimos) em algarismos e língua materna"
+        ],
+        [
+          "5N1.2",
+          "Identificar a ordem ou o valor posicional (valor relativo) de um algarismo em natural de até 6 ordens"
+        ],
+        [
+          "5N1.3",
+          "Comparar ou ordenar números racionais (naturais até 6 ordens, frações ou decimais até milésimos), com ou sem reta numérica"
+        ],
+        [
+          "5N1.4",
+          "Compor ou decompor números naturais de até 6 ordens (forma aditiva, ordens, ou adições e multiplicações)"
+        ],
+        [
+          "5N1.5",
+          "Calcular o resultado de adições ou subtrações envolvendo números naturais de até 6 ordens"
+        ],
+        [
+          "5N1.6",
+          "Calcular o resultado de multiplicações ou divisões envolvendo números naturais de até 6 ordens"
+        ],
+        [
+          "5N1.7",
+          "Associar quociente de divisão exata (por 2, 3, 4, 5 e 10) às ideias de metade, terça, quarta, quinta e décima partes"
+        ],
+        [
+          "5N1.8",
+          "Representar frações menores ou maiores que a unidade por meio de representações pictóricas ou associá-las"
+        ],
+        [
+          "5N1.9",
+          "Identificar frações equivalentes"
+        ],
+        [
+          "5N2.1",
+          "Resolver problemas de adição ou subtração com naturais (juntar, acrescentar, separar, retirar, comparar, completar)"
+        ],
+        [
+          "5N2.2",
+          "Resolver problemas de multiplicação ou divisão com naturais (grupos iguais, repartição equitativa, proporcionalidade, retangular)"
+        ],
+        [
+          "5N2.3",
+          "Resolver problemas de adição ou subtração com decimais finitos até a ordem dos milésimos"
+        ],
+        [
+          "5N2.4",
+          "Resolver problemas de multiplicação ou divisão com decimais finitos até a ordem dos milésimos"
+        ],
+        [
+          "5N2.5",
+          "Resolver problemas que envolvam fração como resultado de uma divisão (quociente)"
+        ],
+        [
+          "5N2.6",
+          "Resolver problemas simples de contagem (combinatória)"
+        ],
+        [
+          "5N2.7",
+          "Resolver problemas com 10%, 25%, 50%, 75% e 100%, associando à décima parte, quarta parte, metade, três quartos e inteiro"
+        ]
+      ],
+      "Álgebra": [
+        [
+          "5A1.1",
+          "Inferir ou descrever atributos comuns em sequência recursiva de números naturais"
+        ],
+        [
+          "5A1.2",
+          "Inferir o padrão ou a regularidade de uma sequência de números naturais, objetos ou figuras"
+        ],
+        [
+          "5A1.3",
+          "Inferir os elementos ausentes em uma sequência de números naturais ordenados, objetos ou figuras"
+        ],
+        [
+          "5A1.4",
+          "Comparar diferentes sentenças de adições ou de subtrações de dois números naturais"
+        ],
+        [
+          "5A1.5",
+          "Determinar o número desconhecido que torna verdadeira uma igualdade com operações fundamentais"
+        ],
+        [
+          "5A1.6",
+          "Identificar/inferir a equação que modela um problema envolvendo adição, subtração, multiplicação ou divisão"
+        ],
+        [
+          "5A2.1",
+          "Resolver problemas que envolvam variação de proporcionalidade direta entre duas grandezas"
+        ],
+        [
+          "5A2.2",
+          "Resolver problemas que envolvam a partilha de uma quantidade em duas partes proporcionais"
+        ]
+      ],
+      "Geometria": [
+        [
+          "5G1.1",
+          "Identificar a localização ou o esboço do deslocamento de pessoas/objetos em mapas ou croquis"
+        ],
+        [
+          "5G1.2",
+          "Interpretar ou descrever localização/movimentação no plano cartesiano (1º quadrante), indicando direção, sentido ou giros"
+        ],
+        [
+          "5G1.3",
+          "Reconhecer/nomear figuras geométricas espaciais (prismas, pirâmides, cilindros, cones ou esferas)"
+        ],
+        [
+          "5G1.4",
+          "Reconhecer/nomear, contar ou comparar elementos (vértice, aresta, face, base) de figuras espaciais"
+        ],
+        [
+          "5G1.5",
+          "Relacionar figuras geométricas espaciais (prismas, pirâmides, cilindros, cones retos) às suas planificações"
+        ],
+        [
+          "5G1.6",
+          "Reconhecer/nomear figuras geométricas planas (polígonos, circunferência ou círculo)"
+        ],
+        [
+          "5G1.7",
+          "Reconhecer/nomear, contar ou comparar elementos de figuras planas (vértice, lado, diagonal, base)"
+        ],
+        [
+          "5G1.8",
+          "Reconhecer figuras planas congruentes ou simetria de reflexão em figuras ou pares de figuras"
+        ],
+        [
+          "5G1.9",
+          "Reconhecer congruência de ângulos e proporcionalidade de lados em ampliações/reduções em malhas quadriculadas"
+        ],
+        [
+          "5G2.1",
+          "Descrever ou esboçar deslocamento em mapas, croquis ou plantas de ambientes segundo condições dadas"
+        ],
+        [
+          "5G2.2",
+          "Construir/desenhar figuras geométricas planas ou espaciais que satisfaçam condições dadas"
+        ]
+      ],
+      "Grandezas e Medidas": [
+        [
+          "5M1.1",
+          "Reconhecer unidade de medida ou instrumento apropriado para comprimento, área, massa, tempo, capacidade ou temperatura"
+        ],
+        [
+          "5M1.2",
+          "Estimar/inferir ou medir comprimento, capacidade ou massa usando unidades convencionais ou não"
+        ],
+        [
+          "5M1.3",
+          "Medir ou comparar perímetro ou área de figuras planas desenhadas em malha quadriculada"
+        ],
+        [
+          "5M1.4",
+          "Reconhecer volume como grandeza associada a sólidos ou medir volumes por empilhamento de cubos"
+        ],
+        [
+          "5M1.5",
+          "Identificar horas em relógios analógicos ou associar horas entre relógios analógicos e digitais"
+        ],
+        [
+          "5M1.6",
+          "Relacionar valores de moedas e/ou cédulas do sistema monetário brasileiro com base em imagens"
+        ],
+        [
+          "5M2.1",
+          "Explicar que o resultado de uma medida depende da unidade de medida utilizada"
+        ],
+        [
+          "5M2.2",
+          "Resolver problemas envolvendo medidas (comprimento, massa, tempo, capacidade) com conversões usuais"
+        ],
+        [
+          "5M2.3",
+          "Resolver problemas que envolvam perímetro de figuras planas"
+        ],
+        [
+          "5M2.4",
+          "Resolver problemas que envolvam área de figuras planas"
+        ],
+        [
+          "5M2.5",
+          "Determinar o horário de início, o horário de término ou a duração de um acontecimento"
+        ],
+        [
+          "5M2.6",
+          "Resolver problemas que envolvam moedas e/ou cédulas do sistema monetário brasileiro"
+        ]
+      ],
+      "Probabilidade e Estatística": [
+        [
+          "5E1.1",
+          "Identificar, entre eventos aleatórios, os de menores, maiores ou iguais chances (sem frações)"
+        ],
+        [
+          "5E1.2",
+          "Ler/identificar ou comparar dados estatísticos expressos em tabelas (simples ou de dupla entrada)"
+        ],
+        [
+          "5E1.3",
+          "Ler/identificar ou comparar dados estatísticos em gráficos (barras, colunas, pictóricos ou linhas)"
+        ],
+        [
+          "5E1.4",
+          "Identificar população-alvo, variáveis ou tipos de variáveis (quantitativas/categóricas) em conjunto de dados"
+        ],
+        [
+          "5E1.5",
+          "Representar ou associar dados de pesquisa em listas, tabelas ou gráficos"
+        ],
+        [
+          "5E1.6",
+          "Inferir a finalidade de uma pesquisa estatística dada uma tabela ou gráfico com os dados"
+        ],
+        [
+          "5E2.1",
+          "Resolver problemas com dados apresentados em tabelas ou gráficos estatísticos"
+        ],
+        [
+          "5E2.2",
+          "Argumentar ou analisar conclusões com base em dados apresentados em tabelas ou gráficos"
+        ],
+        [
+          "5E2.3",
+          "Determinar a probabilidade de ocorrência de um resultado em eventos aleatórios equiprováveis"
+        ]
+      ]
+    },
+    "9º Ano": {
+      "Números": [
+        [
+          "9N1.1",
+          "Escrever/associar números racionais (fração ou decimal finito) em algarismos e língua materna"
+        ],
+        [
+          "9N1.2",
+          "Compor ou decompor números racionais positivos (decimal finito) na forma aditiva, ordens ou adições e multiplicações"
+        ],
+        [
+          "9N1.3",
+          "Identificar números racionais ou irracionais"
+        ],
+        [
+          "9N1.4",
+          "Comparar/ordenar números reais (com ou sem reta numérica) ou aproximar para múltiplos de potência de 10"
+        ],
+        [
+          "9N1.5",
+          "Calcular o resultado de adições, subtrações, multiplicações ou divisões envolvendo números reais"
+        ],
+        [
+          "9N1.6",
+          "Calcular o resultado de potenciação ou radiciação envolvendo números reais"
+        ],
+        [
+          "9N1.7",
+          "Representar frações menores ou maiores que a unidade por representações pictóricas ou associá-las"
+        ],
+        [
+          "9N1.8",
+          "Identificar frações equivalentes"
+        ],
+        [
+          "9N1.9",
+          "Converter uma representação de um número racional positivo para outra representação"
+        ],
+        [
+          "9N1.10",
+          "Determinar uma fração geratriz para uma dízima periódica"
+        ],
+        [
+          "9N1.11",
+          "Identificar primo, composto, múltiplo/divisor ou decomposição em fatores primos e suas propriedades"
+        ],
+        [
+          "9N2.1",
+          "Resolver problemas de operações (adição, subtração, multiplicação, divisão, potência, raiz) com reais e notação científica"
+        ],
+        [
+          "9N2.2",
+          "Resolver problemas de contagem envolvendo a aplicação do princípio multiplicativo"
+        ],
+        [
+          "9N2.3",
+          "Resolver problemas com porcentagens (acréscimos/decréscimos simples, percentuais sucessivos e taxas percentuais)"
+        ],
+        [
+          "9N2.4",
+          "Resolver problemas que envolvam as ideias de múltiplo, divisor, MDC ou MMC"
+        ]
+      ],
+      "Álgebra": [
+        [
+          "9A1.1",
+          "Resolver uma equação polinomial de 1º grau"
+        ],
+        [
+          "9A1.2",
+          "Inferir equação, inequação de 1º grau ou sistema de equações de 1º grau que modela um problema"
+        ],
+        [
+          "9A1.3",
+          "Identificar ou representar algebricamente o padrão/regularidade de uma sequência de números racionais"
+        ],
+        [
+          "9A1.4",
+          "Identificar representações algébricas equivalentes"
+        ],
+        [
+          "9A1.5",
+          "Associar uma equação polinomial de 1º grau com duas variáveis a uma reta no plano cartesiano"
+        ],
+        [
+          "9A1.6",
+          "Inferir uma equação polinomial de 2º grau que modela um problema"
+        ],
+        [
+          "9A1.7",
+          "Resolver uma equação polinomial de 2º grau"
+        ],
+        [
+          "9A1.8",
+          "Associar representações (tabular, algébrica, gráfica) de função afim ou quadrática entre si ou a uma situação"
+        ],
+        [
+          "9A2.1",
+          "Resolver problemas de proporcionalidade direta ou inversa (escalas, divisões proporcionais e taxa de variação)"
+        ],
+        [
+          "9A2.2",
+          "Resolver problemas que envolvam cálculo do valor numérico de expressões algébricas"
+        ],
+        [
+          "9A2.3",
+          "Resolver problemas representados por sistema de equações de 1º grau com duas incógnitas"
+        ],
+        [
+          "9A2.4",
+          "Resolver problemas representados por equações polinomiais de 2º grau"
+        ],
+        [
+          "9A2.5",
+          "Resolver problemas que envolvam função afim"
+        ]
+      ],
+      "Geometria": [
+        [
+          "9G1.1",
+          "Identificar, no plano cartesiano, figuras obtidas por transformações geométricas (reflexão, translação, rotação)"
+        ],
+        [
+          "9G1.2",
+          "Relacionar número de vértices, faces ou arestas de prismas ou pirâmides em função do polígono da base"
+        ],
+        [
+          "9G1.3",
+          "Relacionar objetos tridimensionais às suas planificações ou vistas"
+        ],
+        [
+          "9G1.4",
+          "Classificar polígonos em regulares e não regulares"
+        ],
+        [
+          "9G1.5",
+          "Identificar propriedades e relações de triângulos (existência, ordem lados/ângulos, soma e ângulo interno/externo)"
+        ],
+        [
+          "9G1.6",
+          "Classificar triângulos ou quadriláteros em relação aos lados ou aos ângulos internos"
+        ],
+        [
+          "9G1.7",
+          "Reconhecer polígonos semelhantes ou relações entre ângulos e lados correspondentes"
+        ],
+        [
+          "9G1.8",
+          "Reconhecer circunferência/círculo e seus elementos (centro, raio, diâmetro, corda, arco, ângulo central e inscrito)"
+        ],
+        [
+          "9G1.9",
+          "Identificar retas ou segmentos de retas concorrentes, paralelos ou perpendiculares"
+        ],
+        [
+          "9G1.10",
+          "Identificar relações entre ângulos formados por retas paralelas cortadas por uma transversal"
+        ],
+        [
+          "9G2.1",
+          "Descrever ou esboçar deslocamentos em mapas, croquis, plantas de ambientes ou vistas"
+        ],
+        [
+          "9G2.2",
+          "Construir/desenhar figuras geométricas planas ou espaciais que satisfaçam condições dadas"
+        ],
+        [
+          "9G2.3",
+          "Resolver problemas com ângulos em paralelas/transversal, ângulos de polígonos ou cevianas"
+        ],
+        [
+          "9G2.4",
+          "Resolver problemas envolvendo relações métricas do triângulo retângulo, incluindo teorema de Pitágoras"
+        ],
+        [
+          "9G2.5",
+          "Resolver problemas que envolvam polígonos semelhantes"
+        ],
+        [
+          "9G2.6",
+          "Resolver problemas com proporcionalidade em retas paralelas cortadas por transversais (Tales)"
+        ],
+        [
+          "9G2.7",
+          "Resolver problemas com elementos de circunferência/círculo (raio, diâmetro, corda, arco, ângulo central/inscrito)"
+        ],
+        [
+          "9G2.8",
+          "Determinar ponto médio de segmento ou distância entre dois pontos dadas suas coordenadas no plano cartesiano"
+        ]
+      ],
+      "Grandezas e Medidas": [
+        [
+          "9M2.1",
+          "Resolver problemas de medidas (comprimento, massa, tempo, temperatura, capacidade, volume) com conversões usuais"
+        ],
+        [
+          "9M2.2",
+          "Resolver problemas que envolvam perímetro de figuras planas"
+        ],
+        [
+          "9M2.3",
+          "Resolver problemas que envolvam área de figuras planas"
+        ],
+        [
+          "9M2.4",
+          "Resolver problemas que envolvam volume de prismas retos ou cilindros retos"
+        ]
+      ],
+      "Probabilidade e Estatística": [
+        [
+          "9E1.1",
+          "Identificar população-alvo, variáveis e tipos de variáveis (quantitativas/categóricas) em conjunto de dados"
+        ],
+        [
+          "9E1.2",
+          "Representar ou associar dados de pesquisa em listas, tabelas ou gráficos (incluindo setores e histograma)"
+        ],
+        [
+          "9E1.3",
+          "Inferir a finalidade de pesquisa estatística dada uma tabela ou gráfico"
+        ],
+        [
+          "9E1.4",
+          "Interpretar o significado das medidas de tendência central (média, moda, mediana) ou da amplitude"
+        ],
+        [
+          "9E1.5",
+          "Calcular valores de medidas de tendência central (média aritmética simples, moda ou mediana)"
+        ],
+        [
+          "9E2.1",
+          "Resolver problemas com dados estatísticos em tabelas ou gráficos (barras, colunas, linhas, setores, histograma)"
+        ],
+        [
+          "9E2.2",
+          "Argumentar ou analisar conclusões com base em dados em tabelas ou gráficos"
+        ],
+        [
+          "9E2.3",
+          "Explicar/descrever os passos para a realização de uma pesquisa estatística ou levantamento"
+        ],
+        [
+          "9E2.4",
+          "Resolver problemas de probabilidade em eventos aleatórios equiprováveis independentes ou dependentes"
+        ]
+      ]
+    }
+  },
+  "Língua Portuguesa": {
+    "5º Ano": {
+      "Leitura — Reconhecer": [
+        [
+          "5LP-L-R1",
+          "Identificar a ideia central do texto (equiv. D6)",
+          [
+            "D6"
+          ]
+        ],
+        [
+          "5LP-L-R2",
+          "Localizar informação explícita no texto (equiv. D1)",
+          [
+            "D1"
+          ]
+        ],
+        [
+          "5LP-L-R3",
+          "Reconhecer diferentes gêneros textuais e suas finalidades (equiv. D9)",
+          [
+            "D9"
+          ]
+        ],
+        [
+          "5LP-L-R4",
+          "Identificar elementos constitutivos de textos narrativos: conflito, enredo, personagens (equiv. D7)",
+          [
+            "D7"
+          ]
+        ],
+        [
+          "5LP-L-R5",
+          "Reconhecer diferentes modos de organização composicional de textos em versos (equiv. D5, D9)",
+          [
+            "D5",
+            "D9"
+          ]
+        ],
+        [
+          "5LP-L-R6",
+          "Identificar as marcas de organização de textos dramáticos (equiv. D7, D9)",
+          [
+            "D7",
+            "D9"
+          ]
+        ]
+      ],
+      "Leitura — Analisar e Avaliar": [
+        [
+          "5LP-L-A1",
+          "Analisar elementos constitutivos de gêneros textuais diversos (equiv. D9, D5)",
+          [
+            "D9",
+            "D5"
+          ]
+        ],
+        [
+          "5LP-L-A2",
+          "Analisar relações de causa e consequência entre partes do texto (equiv. D8)",
+          [
+            "D8"
+          ]
+        ],
+        [
+          "5LP-L-A3",
+          "Analisar o uso de recursos de persuasão em textos verbais e/ou multimodais (equiv. D5, D9)",
+          [
+            "D5",
+            "D9"
+          ]
+        ],
+        [
+          "5LP-L-A4",
+          "Distinguir fatos de opiniões em textos (equiv. D11)",
+          [
+            "D11"
+          ]
+        ],
+        [
+          "5LP-L-A5",
+          "Analisar informações apresentadas em gráficos, infográficos ou tabelas (equiv. D5)",
+          [
+            "D5"
+          ]
+        ],
+        [
+          "5LP-L-A6",
+          "Inferir informações implícitas em textos (equiv. D4)",
+          [
+            "D4"
+          ]
+        ],
+        [
+          "5LP-L-A7",
+          "Inferir o sentido de palavras ou expressões em textos (equiv. D3)",
+          [
+            "D3"
+          ]
+        ],
+        [
+          "5LP-L-A8",
+          "Analisar efeitos de sentido de recursos multissemióticos em diferentes suportes (equiv. D5, D13)",
+          [
+            "D5",
+            "D13"
+          ]
+        ],
+        [
+          "5LP-L-A9",
+          "Analisar a construção de sentidos de textos em versos com base em seus elementos (equiv. D3, D4, D13)",
+          [
+            "D3",
+            "D4",
+            "D13"
+          ]
+        ],
+        [
+          "5LP-L-V1",
+          "Avaliar a fidedignidade de informações sobre um mesmo fato em diferentes mídias (equiv. D11, D1)",
+          [
+            "D11",
+            "D1"
+          ]
+        ]
+      ],
+      "Análise Linguística / Semiótica": [
+        [
+          "5LP-AL-R1",
+          "Reconhecer os usos da pontuação e outras notações (equiv. D14)",
+          [
+            "D14"
+          ]
+        ],
+        [
+          "5LP-AL-R2",
+          "Reconhecer em textos o significado de palavras derivadas a partir de seus afixos (equiv. D3)",
+          [
+            "D3"
+          ]
+        ],
+        [
+          "5LP-AL-R3",
+          "Identificar as variedades linguísticas e marcas de locutor/interlocutor (equiv. D10)",
+          [
+            "D10"
+          ]
+        ],
+        [
+          "5LP-AL-R4",
+          "Identificar mecanismos de progressão textual e relações lógico-discursivas (equiv. D12)",
+          [
+            "D12"
+          ]
+        ],
+        [
+          "5LP-AL-R5",
+          "Identificar mecanismos de referenciação lexical e pronominal (equiv. D2)",
+          [
+            "D2"
+          ]
+        ],
+        [
+          "5LP-AL-A1",
+          "Analisar os efeitos de sentido decorrentes do uso da pontuação (equiv. D14)",
+          [
+            "D14"
+          ]
+        ],
+        [
+          "5LP-AL-A2",
+          "Analisar os efeitos de sentido de verbos de enunciação (equiv. D4, D12)",
+          [
+            "D4",
+            "D12"
+          ]
+        ],
+        [
+          "5LP-AL-A3",
+          "Analisar os efeitos de sentido decorrentes do uso dos adjetivos (equiv. D3, D13)",
+          [
+            "D3",
+            "D13"
+          ]
+        ],
+        [
+          "5LP-AL-A4",
+          "Analisar os efeitos de sentido decorrentes do uso dos advérbios (equiv. D12)",
+          [
+            "D12"
+          ]
+        ],
+        [
+          "5LP-AL-V1",
+          "Julgar a eficácia de argumentos em textos (equiv. D11, D12)",
+          [
+            "D11",
+            "D12"
+          ]
+        ]
+      ]
+    },
+    "9º Ano": {
+      "Leitura — Reconhecer": [
+        [
+          "9LP-L-R1",
+          "Identificar o uso de recursos persuasivos em textos verbais e não verbais (equiv. D5, D12, D17)",
+          [
+            "D5",
+            "D12",
+            "D17"
+          ]
+        ],
+        [
+          "9LP-L-R2",
+          "Identificar elementos constitutivos de textos jornalísticos/midiáticos (equiv. D1, D6, D12)",
+          [
+            "D1",
+            "D6",
+            "D12"
+          ]
+        ],
+        [
+          "9LP-L-R3",
+          "Identificar formas de organização de textos normativos, legais e reivindicatórios (equiv. D12, D7)",
+          [
+            "D12",
+            "D7"
+          ]
+        ],
+        [
+          "9LP-L-R4",
+          "Identificar teses, opiniões, posicionamentos explícitos e argumentos em textos (equiv. D7, D8)",
+          [
+            "D7",
+            "D8"
+          ]
+        ],
+        [
+          "9LP-L-R5",
+          "Identificar elementos constitutivos de gêneros de divulgação científica (equiv. D1, D6, D12)",
+          [
+            "D1",
+            "D6",
+            "D12"
+          ]
+        ]
+      ],
+      "Leitura — Analisar e Avaliar": [
+        [
+          "9LP-L-A1",
+          "Analisar elementos constitutivos de textos literários e conflito gerador (equiv. D10)",
+          [
+            "D10"
+          ]
+        ],
+        [
+          "9LP-L-A2",
+          "Analisar intertextualidade entre textos literários ou outros verbais/não verbais (equiv. D20, D21)",
+          [
+            "D20",
+            "D21"
+          ]
+        ],
+        [
+          "9LP-L-A3",
+          "Inferir a presença de valores sociais, culturais e humanos em textos literários (equiv. D4, D10)",
+          [
+            "D4",
+            "D10"
+          ]
+        ],
+        [
+          "9LP-L-A4",
+          "Analisar efeitos de sentido por apropriação textual: paráfrase, citação etc. (equiv. D20, D21)",
+          [
+            "D20",
+            "D21"
+          ]
+        ],
+        [
+          "9LP-L-A5",
+          "Inferir informações implícitas e sentido de expressões em distintos textos (equiv. D3, D4)",
+          [
+            "D3",
+            "D4"
+          ]
+        ],
+        [
+          "9LP-L-A6",
+          "Distinguir fatos de opiniões em textos (equiv. D14)",
+          [
+            "D14"
+          ]
+        ],
+        [
+          "9LP-L-A7",
+          "Inferir, em textos multissemióticos, efeitos de humor, ironia e/ou crítica (equiv. D5, D16)",
+          [
+            "D5",
+            "D16"
+          ]
+        ],
+        [
+          "9LP-L-A8",
+          "Analisar marcas de parcialidade em textos jornalísticos (equiv. D14, D21)",
+          [
+            "D14",
+            "D21"
+          ]
+        ],
+        [
+          "9LP-L-A9",
+          "Analisar relação temática entre diferentes gêneros jornalísticos (equiv. D20, D21)",
+          [
+            "D20",
+            "D21"
+          ]
+        ],
+        [
+          "9LP-L-A10",
+          "Analisar efeitos de sentido de mecanismos de construção midiática (equiv. D5, D12, D17)",
+          [
+            "D5",
+            "D12",
+            "D17"
+          ]
+        ],
+        [
+          "9LP-L-V1",
+          "Avaliar diferentes graus de parcialidade em textos jornalísticos (equiv. D14, D21)",
+          [
+            "D14",
+            "D21"
+          ]
+        ],
+        [
+          "9LP-L-V2",
+          "Avaliar fidedignidade de informações sobre um mesmo fato em diferentes mídias (equiv. D20, D21)",
+          [
+            "D20",
+            "D21"
+          ]
+        ]
+      ],
+      "Análise Linguística / Semiótica": [
+        [
+          "9LP-AL-R1",
+          "Identificar recursos de modalização e efeito de sentido em textos diversos (equiv. D17, D18, D19)",
+          [
+            "D17",
+            "D18",
+            "D19"
+          ]
+        ],
+        [
+          "9LP-AL-A1",
+          "Analisar o uso de figuras de linguagem como estratégia argumentativa (equiv. D18, D19)",
+          [
+            "D18",
+            "D19"
+          ]
+        ],
+        [
+          "9LP-AL-A2",
+          "Analisar efeitos de sentido de tempos, modos e vozes verbais (equiv. D18, D19)",
+          [
+            "D18",
+            "D19"
+          ]
+        ],
+        [
+          "9LP-AL-A3",
+          "Analisar mecanismos de progressão textual e relações lógico-discursivas/causa (equiv. D11, D15)",
+          [
+            "D11",
+            "D15"
+          ]
+        ],
+        [
+          "9LP-AL-A4",
+          "Analisar processos de referenciação lexical e pronominal (equiv. D2)",
+          [
+            "D2"
+          ]
+        ],
+        [
+          "9LP-AL-A5",
+          "Analisar as variedades linguísticas em textos (equiv. D13)",
+          [
+            "D13"
+          ]
+        ],
+        [
+          "9LP-AL-A6",
+          "Analisar efeitos de sentido produzidos por modalizadores e pontuação (equiv. D17, D18)",
+          [
+            "D17",
+            "D18"
+          ]
+        ],
+        [
+          "9LP-AL-V1",
+          "Avaliar a adequação das variedades linguísticas em contextos de uso (equiv. D13)",
+          [
+            "D13"
+          ]
+        ],
+        [
+          "9LP-AL-V2",
+          "Avaliar a eficácia das estratégias argumentativas em diferentes gêneros (equiv. D7, D8, D9)",
+          [
+            "D7",
+            "D8",
+            "D9"
+          ]
+        ]
+      ]
+    }
+  }
+}

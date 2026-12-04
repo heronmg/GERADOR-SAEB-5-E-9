@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerador de Simulados SAEB/BNCC — LP e Matemática (5º e 9º Ano)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+  <header class="bg-gradient-to-r from-indigo-700 to-blue-700 text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Gerador de Simulados SAEB / BNCC</h1>
+        <p class="text-indigo-100 text-xs sm:text-sm">Língua Portuguesa e Matemática • 5º e 9º Ano • Matriz INEP/BNCC + Banco Externo (SAEB, SARESP, CAED)</p>
+      </div>
+      <div id="bancoBadge" class="text-xs bg-white/15 px-3 py-1.5 rounded-full backdrop-blur-sm">
+        Carregando catálogo...
+      </div>
+    </div>
+    <!-- Menu de Abas Intuitivo -->
+    <div class="max-w-6xl mx-auto px-4 flex gap-1 border-t border-white/15 pt-2">
+      <button id="tabBtnConfig" onclick="switchTab('config')" class="tab-btn px-4 py-2 text-sm font-semibold rounded-t-lg bg-slate-50 text-indigo-800">
+        1. Configurar &amp; Matriz
+      </button>
+      <button id="tabBtnEditar" onclick="switchTab('editar')" class="tab-btn px-4 py-2 text-sm font-semibold rounded-t-lg text-indigo-100 hover:bg-white/10">
+        2. Editar Questões (<span id="qtdBadge">0</span>)
+      </button>
+      <button id="tabBtnCompilar" onclick="switchTab('compilar')" class="tab-btn px-4 py-2 text-sm font-semibold rounded-t-lg text-indigo-100 hover:bg-white/10">
+        3. Compilar &amp; Baixar PDFs
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6">
+    <!-- Alerta Global -->
+    <div id="globalAlert" class="hidden mb-4 p-4 rounded-xl border text-sm"></div>
+
+    <!-- ABA 1: CONFIGURAR & MATRIZ -->
+    <section id="tabConfig" class="space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Dados da Escola e do Simulado</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Nome da Escola</label>
+            <input id="escolaNome" type="text" value="EMEF Prof. Francisco de Paula Santos" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Professor(a)</label>
+            <input id="professorNome" type="text" value="Heron Gonzalez" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Logo da Escola (opcional)</label>
+            <input id="logoFile" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Disciplina</label>
+            <select id="disciplina" onchange="onDisciplinaOrAnoChange()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+              <option value="Matemática">Matemática</option>
+              <option value="Língua Portuguesa">Língua Portuguesa</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Ano / Série</label>
+            <select id="anoSerie" onchange="onDisciplinaOrAnoChange()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+              <option value="5º Ano">5º Ano (Ensino Fundamental)</option>
+              <option value="9º Ano" selected>9º Ano (Ensino Fundamental)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Título da Avaliação</label>
+            <input id="tituloProva" type="text" value="Simulado Diagnóstico SAEB — Matemática (9º Ano)" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Catálogo BNCC de Descritores -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-800">Matriz de Referência SAEB / BNCC</h2>
+            <p class="text-xs text-slate-500">Selecione os descritores/habilidades que irão compor o simulado. Em Língua Portuguesa, cada habilidade BNCC já está mapeada aos descritores D1–D21.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="selectedCountBadge" class="text-xs font-semibold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">0 selecionados</span>
+            <button type="button" onclick="clearSelected()" class="text-xs text-slate-600 hover:text-red-600 underline">Limpar</button>
+          </div>
+        </div>
+
+        <div class="mb-4 flex flex-col sm:flex-row gap-2">
+          <input id="buscaDescritor" type="text" oninput="renderCatalogo()" placeholder="Buscar por código (ex: 9N2.3, D1, LP-L) ou palavra-chave (ex: fração, inferir, gráfico)..." class="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+          <button type="button" onclick="selectRandomSample()" class="px-3 py-2 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700">
+            Sortear 5 habilidades
+          </button>
+        </div>
+
+        <div id="catalogoContainer" class="space-y-4 max-h-[420px] overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- Parâmetros de Geração -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Geração de Itens Variados com IA (Gemini)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Quantidade de Questões (1 a 30)</label>
+            <input id="qtdQuestoes" type="number" min="1" max="30" value="10" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Perfil de Dificuldade</label>
+            <select id="dificuldade" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+              <option>Equilibrada (Fácil, Média e Difícil)</option>
+              <option>Diagnóstica (Predominante Fácil e Média)</option>
+              <option>Desafiadora (Predominante Média e Difícil)</option>
+            </select>
+          </div>
+          <div id="apiKeyWrapper">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Chave Gemini API (Google AI Studio)</label>
+            <input id="apiKey" type="password" placeholder="Cole sua chave AIza... (opcional se configurada no servidor)" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-6 mb-4 text-sm">
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input id="usarBancoBase" type="checkbox" checked class="rounded text-indigo-600 focus:ring-indigo-500" />
+            <span>Usar banco-base curado (SAEB, SARESP, CAED, SPAECE, PAEBES...) para variar estilos</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input id="incluirTikz" type="checkbox" checked class="rounded text-indigo-600 focus:ring-indigo-500" />
+            <span>Gerar figuras/tabelas em TikZ/LaTeX quando necessário</span>
+          </label>
+        </div>
+
+        <div class="mb-4">
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Temas livres ou observações adicionais (opcional)</label>
+          <textarea id="bancoReferencia" rows="2" placeholder="Ex: Priorizar situações-problema sobre consumo de energia ou textos jornalísticos atuais..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="btnGerar" type="button" onclick="gerarQuestoes()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition">
+            Gerar Simulado com Gemini
+          </button>
+          <button type="button" onclick="switchTab('editar')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+            Ir para Editor Manual
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: EDITAR QUESTÕES -->
+    <section id="tabEditar" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-slate-800">Editor de Questões do Simulado</h2>
+          <p class="text-xs text-slate-500">Revise, edite ou adicione questões manualmente antes de compilar os PDFs.</p>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" onclick="adicionarQuestaoVazia()" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
+            + Nova Questão
+          </button>
+          <button type="button" onclick="switchTab('compilar')" class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">
+            Avançar para Compilação →
+          </button>
+        </div>
+      </div>
+
+      <div id="listaQuestoes" class="space-y-4">
+        <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-slate-500 text-sm">
+          Nenhuma questão carregada ainda. Gere um simulado na aba <strong>1. Configurar &amp; Matriz</strong> ou clique em <strong>+ Nova Questão</strong>.
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: COMPILAR & BAIXAR PDFS -->
+    <section id="tabCompilar" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+        <h2 class="text-lg font-bold text-slate-800 mb-4">Opções de Compilação e Download</h2>
+        <p class="text-xs text-slate-500 mb-4">Os arquivos selecionados serão compilados em PDF e baixados individualmente (sem compactação .zip).</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <div class="space-y-3">
+            <h3 class="text-sm font-semibold text-slate-700">Arquivos para gerar e baixar</h3>
+            <label class="flex items-center gap-2.5 text-sm cursor-pointer">
+              <input id="chkProva" type="checkbox" checked class="rounded text-indigo-600" />
+              <span><strong>Prova.pdf</strong> (Caderno do aluno)</span>
+            </label>
+            <label class="flex items-center gap-2.5 text-sm cursor-pointer">
+              <input id="chkCartao" type="checkbox" checked class="rounded text-indigo-600" />
+              <span><strong>Incluir Cartão-Resposta (bolhas A–D)</strong> ao final da Prova</span>
+            </label>
+            <label class="flex items-center gap-2.5 text-sm cursor-pointer">
+              <input id="chkGabarito" type="checkbox" checked class="rounded text-indigo-600" />
+              <span><strong>Gabarito.pdf</strong> (Quadro-resumo + resoluções do professor)</span>
+            </label>
+            <label class="flex items-center gap-2.5 text-sm cursor-pointer">
+              <input id="chkSlides" type="checkbox" class="rounded text-indigo-600" />
+              <span><strong>Slides_Correcao.pdf</strong> (Apresentação Beamer 16:9 — desmarcado por padrão)</span>
+            </label>
+          </div>
+
+          <div class="space-y-3">
+            <h3 class="text-sm font-semibold text-slate-700">Diagramação da Prova</h3>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Colunas da Prova</label>
+              <select id="layoutColunas" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+                <option value="auto" selected>Automático (1 coluna em Português, 2 colunas em Matemática)</option>
+                <option value="1">1 Coluna (melhor para textos longos)</option>
+                <option value="2">2 Colunas (padrão compacto)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Subtítulo / Tipo de Avaliação</label>
+              <input id="tipoAvaliacao" type="text" value="Simulado Diagnóstico - SAEB" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+          </div>
+        </div>
+
+        <button id="btnCompilar" type="button" onclick="compilarPDFs()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition">
+          Compilar e Baixar PDFs
+        </button>
+
+        <div id="downloadsArea" class="hidden mt-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+          <h4 class="text-sm font-bold text-emerald-900 mb-2">PDFs compilados com sucesso:</h4>
+          <p class="text-xs text-emerald-700 mb-3">O download foi iniciado automaticamente. Se o navegador bloquear múltiplos downloads, clique nos botões abaixo:</p>
+          <div id="downloadButtons" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let catalogoData = {};
+    let bancoStats = {};
+    let selectedCodes = new Set();
+    let questoes = [];
+
+    function showAlert(msg, type = "info") {
+      const el = document.getElementById("globalAlert");
+      el.classList.remove("hidden", "bg-red-50", "border-red-200", "text-red-800", "bg-emerald-50", "border-emerald-200", "text-emerald-800", "bg-blue-50", "border-blue-200", "text-blue-800");
+      if (type === "error") {
+        el.classList.add("bg-red-50", "border-red-200", "text-red-800");
+      } else if (type === "success") {
+        el.classList.add("bg-emerald-50", "border-emerald-200", "text-emerald-800");
+      } else {
+        el.classList.add("bg-blue-50", "border-blue-200", "text-blue-800");
+      }
+      el.textContent = msg;
+    }
+
+    function hideAlert() {
+      document.getElementById("globalAlert").classList.add("hidden");
+    }
+
+    function switchTab(tab) {
+      ["config", "editar", "compilar"].forEach(t => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        document.getElementById("tab" + cap).classList.toggle("hidden", t !== tab);
+        const btn = document.getElementById("tabBtn" + cap);
+        if (t === tab) {
+          btn.classList.add("bg-slate-50", "text-indigo-800");
+          btn.classList.remove("text-indigo-100", "hover:bg-white/10");
+        } else {
+          btn.classList.remove("bg-slate-50", "text-indigo-800");
+          btn.classList.add("text-indigo-100", "hover:bg-white/10");
+        }
+      });
+    }
+
+    async function init() {
+      try {
+        const [healthRes, catRes] = await Promise.all([
+          fetch("/api/health"),
+          fetch("/api/catalogo"),
+        ]);
+        const health = await healthRes.json();
+        if (health.has_server_key) {
+          document.getElementById("apiKey").placeholder = "Chave configurada no servidor (opcional sobrescrever)";
+        }
+        const catJson = await catRes.json();
+        catalogoData = catJson.catalogo || {};
+        bancoStats = catJson.banco_stats || {};
+        onDisciplinaOrAnoChange();
+      } catch (e) {
+        showAlert("Erro ao carregar catálogo do servidor: " + e.message, "error");
+      }
+    }
+
+    function onDisciplinaOrAnoChange() {
+      selectedCodes.clear();
+      const disc = document.getElementById("disciplina").value;
+      const ano = document.getElementById("anoSerie").value;
+      document.getElementById("tituloProva").value = `Simulado Diagnóstico SAEB — ${disc} (${ano})`;
+      const st = bancoStats?.[disc]?.[ano];
+      const badge = document.getElementById("bancoBadge");
+      if (st) {
+        badge.textContent = `Banco-base: ${st.total_itens} itens reais (${st.bancas.slice(0, 5).join(", ")}...)`;
+      } else {
+        badge.textContent = "Matriz SAEB / BNCC carregada";
+      }
+      renderCatalogo();
+    }
+
+    function renderCatalogo() {
+      const disc = document.getElementById("disciplina").value;
+      const ano = document.getElementById("anoSerie").value;
+      const query = document.getElementById("buscaDescritor").value.trim().toLowerCase();
+      const container = document.getElementById("catalogoContainer");
+      const eixos = catalogoData?.[disc]?.[ano] || {};
+
+      container.innerHTML = "";
+      let anyRendered = false;
+
+      Object.entries(eixos).forEach(([eixo, items]) => {
+        const filtered = items.filter(([code, desc]) =>
+          !query || code.toLowerCase().includes(query) || desc.toLowerCase().includes(query) || eixo.toLowerCase().includes(query)
+        );
+        if (!filtered.length) return;
+        anyRendered = true;
+
+        const block = document.createElement("div");
+        block.className = "border border-slate-200 rounded-xl p-3 bg-slate-50/70";
+
+        const header = document.createElement("div");
+        header.className = "flex items-center justify-between mb-2";
+        header.innerHTML = `
+          <span class="text-xs font-bold uppercase tracking-wide text-indigo-700">${eixo} (${filtered.length})</span>
+          <button type="button" class="text-xs text-indigo-600 hover:underline font-medium">Selecionar eixo</button>
+        `;
+        header.querySelector("button").onclick = () => {
+          filtered.forEach(([code]) => selectedCodes.add(code));
+          renderCatalogo();
+        };
+        block.appendChild(header);
+
+        const grid = document.createElement("div");
+        grid.className = "grid grid-cols-1 md:grid-cols-2 gap-2";
+
+        filtered.forEach(([code, desc]) => {
+          const isChecked = selectedCodes.has(code);
+          const label = document.createElement("label");
+          label.className = `flex items-start gap-2 p-2 rounded-lg border text-xs cursor-pointer transition ${
+            isChecked ? "bg-indigo-50 border-indigo-400 text-indigo-950" : "bg-white border-slate-200 hover:border-slate-300"
+          }`;
+          label.innerHTML = `
+            <input type="checkbox" ${isChecked ? "checked" : ""} class="mt-0.5 rounded text-indigo-600" />
+            <span><strong class="text-indigo-700">${code}</strong> — ${desc}</span>
+          `;
+          label.querySelector("input").onchange = (ev) => {
+            if (ev.target.checked) selectedCodes.add(code);
+            else selectedCodes.delete(code);
+            updateSelectedBadge();
+            label.classList.toggle("bg-indigo-50", ev.target.checked);
+            label.classList.toggle("border-indigo-400", ev.target.checked);
+            label.classList.toggle("bg-white", !ev.target.checked);
+          };
+          grid.appendChild(label);
+        });
+
+        block.appendChild(grid);
+        container.appendChild(block);
+      });
+
+      if (!anyRendered) {
+        container.innerHTML = `<p class="text-sm text-slate-500 text-center py-6">Nenhuma habilidade encontrada para "${query}".</p>`;
+      }
+      updateSelectedBadge();
+    }
+
+    function updateSelectedBadge() {
+      document.getElementById("selectedCountBadge").textContent = `${selectedCodes.size} selecionados`;
+    }
+
+    function clearSelected() {
+      selectedCodes.clear();
+      renderCatalogo();
+    }
+
+    function selectRandomSample() {
+      const disc = document.getElementById("disciplina").value;
+      const ano = document.getElementById("anoSerie").value;
+      const eixos = catalogoData?.[disc]?.[ano] || {};
+      const all = [];
+      Object.values(eixos).forEach(items => items.forEach(([code]) => all.push(code)));
+      selectedCodes.clear();
+      all.sort(() => Math.random() - 0.5).slice(0, 5).forEach(c => selectedCodes.add(c));
+      renderCatalogo();
+    }
+
+    async function gerarQuestoes() {
+      hideAlert();
+      const btn = document.getElementById("btnGerar");
+      const disc = document.getElementById("disciplina").value;
+      const ano = document.getElementById("anoSerie").value;
+      const qtd = parseInt(document.getElementById("qtdQuestoes").value || "10", 10);
+
+      if (selectedCodes.size === 0 && !document.getElementById("bancoReferencia").value.trim()) {
+        showAlert("Selecione ao menos 1 descritor/habilidade na matriz (ou clique em 'Sortear 5 habilidades').", "error");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Gerando questões variadas com Gemini...";
+
+      const fd = new FormData();
+      fd.append("disciplina", disc);
+      fd.append("ano_serie", ano);
+      fd.append("descritores_codes_json", JSON.stringify(Array.from(selectedCodes)));
+      fd.append("descritores", Array.from(selectedCodes).join(", "));
+      fd.append("qtd_questoes", String(qtd));
+      fd.append("dificuldade", document.getElementById("dificuldade").value);
+      fd.append("banco_referencia", document.getElementById("bancoReferencia").value);
+      fd.append("incluir_tikz", document.getElementById("incluirTikz").checked ? "true" : "false");
+      fd.append("usar_banco_base", document.getElementById("usarBancoBase").checked ? "true" : "false");
+      fd.append("api_key", document.getElementById("apiKey").value);
+
+      try {
+        const res = await fetch("/api/generate-questions", { method: "POST", body: fd });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Falha ao gerar questões.");
+        questoes = data.questoes || [];
+        renderQuestoes();
+        showAlert(`${questoes.length} questões geradas! Revise ou edite abaixo antes de compilar os PDFs.`, "success");
+        switchTab("editar");
+      } catch (e) {
+        showAlert(e.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Gerar Simulado com Gemini";
+      }
+    }
+
+    function renderQuestoes() {
+      document.getElementById("qtdBadge").textContent = String(questoes.length);
+      const container = document.getElementById("listaQuestoes");
+      if (!questoes.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-slate-500 text-sm">Nenhuma questão carregada.</div>`;
+        return;
+      }
+      container.innerHTML = "";
+      questoes.forEach((q, idx) => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+            <span class="text-sm font-bold text-indigo-700">Questão ${String(idx + 1).padStart(2, "0")}</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="text" value="${escapeHtml(q.descritor || "")}" onchange="questoes[${idx}].descritor=this.value" class="w-28 rounded border border-slate-300 px-2 py-1 text-xs font-semibold" title="Descritor" />
+              <select onchange="questoes[${idx}].nivel=this.value" class="rounded border border-slate-300 px-2 py-1 text-xs bg-white">
+                <option ${q.nivel === "Fácil" ? "selected" : ""}>Fácil</option>
+                <option ${q.nivel === "Média" ? "selected" : ""}>Média</option>
+                <option ${q.nivel === "Difícil" ? "selected" : ""}>Difícil</option>
+              </select>
+              <input type="text" value="${escapeHtml(q.banca_inspiracao || "SAEB")}" onchange="questoes[${idx}].banca_inspiracao=this.value" class="w-28 rounded border border-slate-300 px-2 py-1 text-xs" title="Banca/Referência" />
+              <button type="button" onclick="removerQuestao(${idx})" class="text-xs text-red-600 hover:underline px-2">Remover</button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Enunciado (e texto de apoio, se houver)</label>
+            <textarea rows="3" onchange="questoes[${idx}].enunciado=this.value" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">${escapeHtml(q.enunciado || "")}</textarea>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${["A", "B", "C", "D"].map((letra, aIdx) => `
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-0.5">Alternativa (${letra})</label>
+                <input type="text" value="${escapeHtml((q.alternativas || [])[aIdx] || "")}" onchange="questoes[${idx}].alternativas[${aIdx}]=this.value" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+              </div>
+            `).join("")}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 mb-1">Gabarito</label>
+              <select onchange="questoes[${idx}].gabarito=this.value" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm bg-white font-bold">
+                ${["A", "B", "C", "D"].map(l => `<option ${q.gabarito === l ? "selected" : ""}>${l}</option>`).join("")}
+              </select>
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-xs font-semibold text-slate-500 mb-1">Resolução Comentada</label>
+              <input type="text" value="${escapeHtml(q.resolucao || "")}" onchange="questoes[${idx}].resolucao=this.value" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function adicionarQuestaoVazia() {
+      questoes.push({
+        descritor: Array.from(selectedCodes)[0] || "Geral",
+        nivel: "Média",
+        banca_inspiracao: "Autoral",
+        titulo_slide: "Nova Questão",
+        enunciado: "",
+        visual_tikz: "",
+        alternativas: ["", "", "", ""],
+        gabarito: "A",
+        resolucao: "",
+        distratores: [],
+        visual_correcao_tikz: ""
+      });
+      renderQuestoes();
+    }
+
+    function removerQuestao(idx) {
+      questoes.splice(idx, 1);
+      renderQuestoes();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function triggerDownloadBase64(filename, b64) {
+      const byteChars = atob(b64);
+      const byteNumbers = new Array(byteChars.length);
+      for (let i = 0; i < byteChars.length; i++) {
+        byteNumbers[i] = byteChars.charCodeAt(i);
+      }
+      const blob = new Blob([new Uint8Array(byteNumbers)], { type: "application/pdf" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 15000);
+    }
+
+    async function compilarPDFs() {
+      hideAlert();
+      if (!questoes.length) {
+        showAlert("Gere ou adicione ao menos 1 questão antes de compilar.", "error");
+        return;
+      }
+      const btn = document.getElementById("btnCompilar");
+      btn.disabled = true;
+      btn.textContent = "Compilando PDFs com LaTeX...";
+
+      const fd = new FormData();
+      fd.append("escola_nome", document.getElementById("escolaNome").value);
+      fd.append("professor_nome", document.getElementById("professorNome").value);
+      fd.append("disciplina", document.getElementById("disciplina").value);
+      fd.append("ano_serie", document.getElementById("anoSerie").value);
+      fd.append("tipo_avaliacao", document.getElementById("tipoAvaliacao").value);
+      fd.append("titulo_prova", document.getElementById("tituloProva").value);
+      fd.append("descritores_str", Array.from(selectedCodes).join(", ") || "Geral");
+      fd.append("questoes_json", JSON.stringify(questoes));
+      fd.append("incluir_prova", document.getElementById("chkProva").checked ? "true" : "false");
+      fd.append("incluir_gabarito", document.getElementById("chkGabarito").checked ? "true" : "false");
+      fd.append("incluir_slides", document.getElementById("chkSlides").checked ? "true" : "false");
+      fd.append("incluir_cartao_resposta", document.getElementById("chkCartao").checked ? "true" : "false");
+      fd.append("layout_colunas", document.getElementById("layoutColunas").value);
+
+      const logoInput = document.getElementById("logoFile");
+      if (logoInput.files && logoInput.files[0]) {
+        fd.append("logo_file", logoInput.files[0]);
+      }
+
+      try {
+        const res = await fetch("/api/compile-pdfs", { method: "POST", body: fd });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Falha ao compilar PDFs.");
+
+        const files = data.files || [];
+        const dlArea = document.getElementById("downloadsArea");
+        const dlBtns = document.getElementById("downloadButtons");
+        dlBtns.innerHTML = "";
+        dlArea.classList.remove("hidden");
+
+        files.forEach((f, idx) => {
+          setTimeout(() => triggerDownloadBase64(f.filename, f.content_base64), idx * 350);
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold";
+          b.textContent = "Baixar " + f.filename;
+          b.onclick = () => triggerDownloadBase64(f.filename, f.content_base64);
+          dlBtns.appendChild(b);
+        });
+        showAlert(`${files.length} PDF(s) compilado(s) com sucesso!`, "success");
+      } catch (e) {
+        showAlert(e.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Compilar e Baixar PDFs";
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

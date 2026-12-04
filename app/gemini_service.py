@@ -206,7 +206,7 @@ Regras obrigatórias:
 7. Para cada questão, forneça 'resolucao' clara e 'distratores' explicando o erro típico de cada alternativa incorreta.{ref_block}"""
 
     response = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-3.5-flash",
         contents=prompt,
         config=types.GenerateContentConfig(
             response_mime_type="application/json",

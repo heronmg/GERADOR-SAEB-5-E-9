@@ -43,8 +43,12 @@ def sanitize_latex_text(text: str) -> str:
     for ch, rep in UNICODE_REPLACEMENTS.items():
         s = s.replace(ch, rep)
 
-    # Protege valores monetários R$ antes de analisar blocos $...$
-    s = re.sub(r"(?<!\\)R\s*\$", r"R\\$", s)
+    # Protege valores monetários (R$, US$) e escapa $ solto se houver quantidade ímpar
+    s = re.sub(r"(?<!\\)(R|US)\s*\$", r"\1\\$", s)
+    single_dollars = [m.start() for m in re.finditer(r"(?<!\\)(?<!\$)\$(?!\$)", s)]
+    if len(single_dollars) % 2 == 1:
+        pos = single_dollars[-1]
+        s = s[:pos] + r"\$" + s[pos + 1:]
 
     # Divide preservando blocos matemáticos já delimitados por $...$
     parts = re.split(r"(\$\$.*?\$\$|(?<!\\)\$.*?(?<!\\)\$)", s, flags=re.DOTALL)
@@ -62,6 +66,13 @@ def sanitize_latex_text(text: str) -> str:
             p = re.sub(r"(?<!\\)&", r"\\&", p)
             p = re.sub(r"(?<!\\)#", r"\\#", p)
             p = math_token_re.sub(lambda m: f"${m.group(0)}$", p)
+            sub_parts = re.split(r"((?<!\\)\$.*?(?<!\\)\$)", p, flags=re.DOTALL)
+            for si, sp in enumerate(sub_parts):
+                if si % 2 == 0:
+                    sp = re.sub(r"(?<!\\)_", r"\_", sp)
+                    sp = re.sub(r"(?<!\\)\^", r"\^{}", sp)
+                    sub_parts[si] = sp
+            p = "".join(sub_parts)
             # Quebras de linha duplas viram parágrafo
             p = p.replace("\r\n", "\n")
             p = re.sub(r"\n{2,}", r"\n\n", p)

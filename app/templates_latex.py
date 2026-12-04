@@ -37,6 +37,9 @@ def sanitize_latex_text(text: str) -> str:
     s = re.sub(r"\\n(?![A-Za-z])", "\n", s)
     s = re.sub(r"\\r(?![A-Za-z])", "", s)
     s = re.sub(r"\\t(?![A-Za-z])", " ", s)
+    s = re.sub(r"\\n(?![A-Za-z])", "\n", s)
+    s = re.sub(r"\\r(?![A-Za-z])", "", s)
+    s = re.sub(r"\\t(?![A-Za-z])", " ", s)
     for ch, rep in UNICODE_REPLACEMENTS.items():
         s = s.replace(ch, rep)
 
